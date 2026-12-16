@@ -55,7 +55,7 @@
             border-top: 2px solid #D4A017;
             border-bottom: 2px solid #D4A017;
         } */
-        /* Bingkai Foto Melengkung Khas Referensi */
+        /* Bingkai Foto */
         .arch-frame {
             border-radius: 140px 140px 24px 24px;
         }
@@ -123,12 +123,12 @@
     <!-- ==================== NAVBAR UTAMA ==================== -->
     <header class="sticky top-0 z-30 bg-forest text-cream shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-           <!-- Brand Logo -->
+           <!-- Logo -->
             <a href="#" onclick="showHomeView()" class="flex items-center group shrink-0">
                 <!-- Logo NUSA -->
                 <img src="./nosa white.png" alt="Logo NUSA" class="h-[100px] w-auto object-contain">
                 
-                <!-- Garis Pemisah Vertikal yang Bisa Diatur Posisinya -->
+                <!-- Garis Pemisah Vertikal -->
                 <span class="h-8 w-[1px] bg-cream/25 ml-1 mr-3.5"></span>
                 
                 <!-- Teks Judul -->
@@ -210,7 +210,7 @@
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Kartu Visual Melengkung dengan Kutipan -->
+                <!-- Kolom Kanan: Kartu Visual Melengkung dengan teks -->
                 <div class="lg:col-span-6">
                     <div class="relative max-w-md mx-auto">
                         <div class="arch-frame overflow-hidden shadow-2xl bg-forest aspect-[4/3] relative group">
@@ -218,16 +218,16 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/30 to-transparent"></div>
                             
                             <!-- Badge Kiri Atas -->
-                            <span class="absolute top-6 left-6 bg-cream/95 text-forest text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                            <!-- <span class="absolute top-6 left-6 bg-cream/95 text-forest text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
                                 Sasak • Lombok
-                            </span>
+                            </span> -->
 
-                            <!-- Kutipan Filosofis di Tengah -->
+                            <!-- Teks Filosofis di Tengah -->
                             <div class="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center">
                                 <p class="font-serif italic text-cream text-lg sm:text-xl leading-snug drop-shadow">
-                                    “Di tanah Lombok, doa dan tradisi tumbuh berdampingan dalam satu naungan harmoni.”
+                                    “Di pulau Lombok, doa dan tradisi tumbuh berdampingan dalam satu naungan harmoni.”
                                 </p>
-                                <p class="text-[11px] text-gold font-semibold mt-2 tracking-wider uppercase">— Kearifan Lokal Bumi Gora</p>
+                                <p class="text-[11px] text-gold font-semibold mt-2 tracking-wider uppercase">— Kearifan Lokal Bumi Seribu Masjid</p>
                             </div>
 
                             <!-- Keterangan Bawah -->
@@ -273,7 +273,7 @@
                         Menjembatani literasi budaya lokal & ruang <span class="text-gold">sakral.</span>
                     </h2>
                     <p class="text-forest/75 text-sm sm:text-base leading-relaxed">
-                        Banyak situs warisan religi di Lombok memiliki aturan adat ketat yang membatasi akses fisik pengunjung umum ke area inti. Melalui pendekatan <strong>Virtual Field Trip</strong>, pelajar dan masyarakat dapat mempelajari filosofi arsitektur ibadah (<strong>Parahyangan</strong>) sekaligus tradisi kerukunan lintas iman (<strong>Pawongan</strong>) tanpa mengurangi kesakralan tempat ibadah.
+                        Banyak situs warisan religi di Lombok yang belum banyak di ketahui dengan keterbatasan informasi dan akses visit. Melalui pendekatan <strong>Virtual Field Trip</strong>, pelajar dan masyarakat dapat mempelajari filosofi arsitektur ibadah (<strong>Parahyangan</strong>) sekaligus tradisi kerukunan lintas iman (<strong>Pawongan</strong>) tanpa mengurangi kesakralan tempat ibadah.
                     </p>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -431,7 +431,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer id="main-footer" class="bg-forest text-cream/80 py-8 border-t border-gold/30 text-xs">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>© 2026 Virtual Field Trip Situs Religi Pulau Lombok • Implementasi Tri Hita Karana.</p>
+            <p>© 2026 Virtual Trip Situs Religi Pulau Lombok • Implementasi Tri Hita Karana.</p>
             <p class="text-cream/50 text-[11px]">Aset visual panorama 360° dikurasi untuk keperluan edukasi & penelitian.</p>
         </div>
     </footer>
@@ -468,7 +468,7 @@
             <div id="panorama-right" class="panorama-view"></div>
         </div>
 
-        <!-- FLOATING TOOLBAR BAWAH (Gaya Minimalis Referensi Gambar 5) -->
+        <!-- FLOATING TOOLBAR BAWAH  -->
         <div id="vr-bottom-toolbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 bg-forest/90 backdrop-blur-md border border-gold/40 px-4 py-2.5 rounded-full shadow-2xl">
             <!-- Tombol Mode VR Cardboard -->
             <button onclick="toggleVRMode()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-cream flex items-center justify-center transition cursor-pointer" title="Mode Kacamata VR (Split-Screen)">
@@ -954,7 +954,7 @@
             }
         }
 
-        // FUNGSI PEMILIH SUARA BAHASA INDONESIA SECARA EKSPLISIT
+        // NARASI BAHASA INDONESIA 
         let indonesianVoice = null;
 
         function loadIndonesianVoice() {
@@ -972,7 +972,7 @@
             window.speechSynthesis.onvoiceschanged = loadIndonesianVoice;
         }
 
-        // PERBARUI FUNGSI AUDIO GUIDE DI TOOLBAR VR
+        // AUDIO GUIDE DI TOOLBAR VR
         function toggleAudioGuide() {
             if (!('speechSynthesis' in window)) return;
             const btn = document.getElementById('btn-audio');
