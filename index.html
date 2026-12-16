@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lombok Virtual Field Trip | Edukasi Moderasi Beragama & Tri Hita Karana</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F3F7F6',
+                        forest: '#0F3D3E',
+                        forestLight: '#185658',
+                        gold: '#E2A03F',
+                        goldHover: '#C48427'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Pannellum.js CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #F5F5EE;
+            color: #163020;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Pola Ornamen Geometris Tenun di bawah Navbar */
+        /* .tenun-border {
+            height: 14px;
+            background-color: #163020;
+            background-image: radial-gradient(#D4A017 2px, transparent 2px), radial-gradient(#F5F5EE 2px, #163020 2px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            border-top: 2px solid #D4A017;
+            border-bottom: 2px solid #D4A017;
+        } */
+        /* Bingkai Foto Melengkung Khas Referensi */
+        .arch-frame {
+            border-radius: 140px 140px 24px 24px;
+        }
+        @media (max-width: 640px) {
+            .arch-frame {
+                border-radius: 80px 80px 20px 20px;
+            }
+        }
+        /* Viewport VR Fullscreen */
+        #vr-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #0f172a;
+            display: none;
+        }
+        #vr-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+        .panorama-view {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        #vr-container.split-mode .panorama-view {
+            width: 50%;
+            border-right: 2px solid #000;
+        }
+        #panorama-right {
+            display: none;
+        }
+        #vr-container.split-mode #panorama-right {
+            display: block;
+        }
+        /* Hotspot Kustom di dalam 360° */
+        .custom-hotspot {
+            height: 38px;
+            width: 38px;
+            background: #163020;
+            border: 3px solid #D4A017;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F5F5EE;
+            font-weight: 700;
+            font-size: 13px;
+            transition: transform 0.2s ease;
+        }
+        .custom-hotspot:hover {
+            transform: scale(1.2);
+            background: #D4A017;
+            color: #163020;
+        }
+        .pnlm-controls-container {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-forest">
+    <!-- ==================== NAVBAR UTAMA ==================== -->
+    <header class="sticky top-0 z-30 bg-forest text-cream shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+           <!-- Brand Logo -->
+            <a href="#" onclick="showHomeView()" class="flex items-center group shrink-0">
+                <!-- Logo NUSA -->
+                <img src="./nosa white.png" alt="Logo NUSA" class="h-[100px] w-auto object-contain">
+                
+                <!-- Garis Pemisah Vertikal yang Bisa Diatur Posisinya -->
+                <span class="h-8 w-[1px] bg-cream/25 ml-1 mr-3.5"></span>
+                
+                <!-- Teks Judul -->
+                <div class="leading-tight">
+                    <span class="block text-[10px] font-bold tracking-widest uppercase text-gold">Wisata Religi</span>
+                    <span class="block text-sm font-serif font-bold tracking-wide">Lombok Virtual Trip</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi -->
+            <nav class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wide">
+                <button onclick="showHomeView()" class="text-gold border-b-2 border-gold pb-1 cursor-pointer">Beranda</button>
+                <a href="#tentang-thk" onclick="showHomeView()" class="text-cream/80 hover:text-gold border-b-2 border-transparent pb-1 transition">Filosofi THK</a>
+                <a href="#katalog-situs" onclick="showHomeView()" class="text-cream/80 hover:text-gold border-b-2 border-transparent pb-1 transition">Situs Religi</a>
+            </nav>
+
+            <!-- Tombol Kuis Refleksi -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button onclick="openQuizModal()" class="bg-gold hover:bg-goldHover text-forest font-bold text-xs px-4 py-2 rounded-full flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+                    <span>Kuis Refleksi</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Divider Ornamen -->
+        <div class="tenun-border"></div>
+    </header>
+
+    <!-- ==================== TAMPILAN 1: BERANDA & KATALOG ==================== -->
+    <main id="home-view">
+        
+        <!-- HERO SECTION -->
+        <section class="relative pt-12 pb-24 md:pt-16 md:pb-32 overflow-hidden bg-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                
+                <!-- Kolom Kiri: Tipografi Judul & Statistik -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-forest/70">
+                        <span class="w-6 h-[2px] bg-gold"></span>
+                        <span>Media Edukasi Moderasi Beragama & Tri Hita Karana</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.12] text-forest">
+                        Rasakan harmoni <span class="text-gold">Pulau Lombok</span> dari mana saja.
+                    </h1>
+                    
+                    <p class="text-forest/80 text-sm sm:text-base leading-relaxed max-w-lg">
+                        Perjalanan lapangan virtual (<em>Virtual Field Trip</em>) 360° yang membawa Anda menelusuri ruang sakral dan akulturasi budaya lintas iman di Pulau Lombok secara imersif.
+                    </p>
+                    
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <a href="#katalog-situs" class="bg-forest hover:bg-forestLight text-cream text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full flex items-center gap-2 transition shadow-lg shadow-forest/20">
+                            <span>Jelajahi Sekarang</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="openDetailView('bayan')" class="text-forest hover:text-gold text-xs sm:text-sm font-semibold flex items-center gap-2 px-3 py-2 transition cursor-pointer">
+                            <span class="w-7 h-7 rounded-full border border-forest/30 flex items-center justify-center">
+                                <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                            </span>
+                            <span>Mulai dari Bayan Beleq</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Statistik Ringkas -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-forest/10 max-w-md">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-forest">3 Situs</p>
+                            <p class="text-[11px] text-forest/65 mt-0.5">Warisan religi utama</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-forest">360°</p>
+                            <p class="text-[11px] text-forest/65 mt-0.5">Pengalaman imersif</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-forest">THK</p>
+                            <p class="text-[11px] text-forest/65 mt-0.5">Parahyangan & Pawongan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Visual Melengkung dengan Kutipan -->
+                <div class="lg:col-span-6">
+                    <div class="relative max-w-md mx-auto">
+                        <div class="arch-frame overflow-hidden shadow-2xl bg-forest aspect-[4/3] relative group">
+                            <img src="./assets/islamic_cvr.jpg" alt="Arsitektur Masjid & Budaya Lombok" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/30 to-transparent"></div>
+                            
+                            <!-- Badge Kiri Atas -->
+                            <span class="absolute top-6 left-6 bg-cream/95 text-forest text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                Sasak • Lombok
+                            </span>
+
+                            <!-- Kutipan Filosofis di Tengah -->
+                            <div class="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center">
+                                <p class="font-serif italic text-cream text-lg sm:text-xl leading-snug drop-shadow">
+                                    “Di tanah Lombok, doa dan tradisi tumbuh berdampingan dalam satu naungan harmoni.”
+                                </p>
+                                <p class="text-[11px] text-gold font-semibold mt-2 tracking-wider uppercase">— Kearifan Lokal Bumi Gora</p>
+                            </div>
+
+                            <!-- Keterangan Bawah -->
+                            <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between text-cream">
+                                <div>
+                                    <p class="text-[10px] text-gold font-bold tracking-widest">01 — 03</p>
+                                    <p class="text-xs font-semibold">Pulau Lombok, Nusa Tenggara Barat</p>
+                                </div>
+                                <button onclick="openDetailView('bayan')" class="w-9 h-9 rounded-full bg-gold text-forest flex items-center justify-center hover:scale-110 transition cursor-pointer" title="Lihat Detail">
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Siluet Skyline Arsitektur Masjid & Atap Tradisional di Bagian Bawah Hero -->
+            <div class="absolute bottom-0 left-0 right-0 pointer-events-none opacity-15 text-forest">
+                <svg viewBox="0 0 1440 120" fill="currentColor" class="w-full h-16 md:h-24 preserve-3d" preserveAspectRatio="none">
+                    <path d="M0,120 L0,90 L60,90 L60,70 L90,50 L120,70 L120,90 L200,90 L200,60 L220,60 L220,30 L230,10 L240,30 L240,60 L260,60 L260,90 L340,90 C340,55 400,55 400,90 L480,90 L480,65 L520,40 L560,65 L560,90 L650,90 L650,45 L670,45 L670,15 L680,0 L690,15 L690,45 L710,45 L710,90 L780,90 C780,45 860,45 860,90 L950,90 L950,70 L990,45 L1030,70 L1030,90 L1120,90 L1120,55 L1140,55 L1140,20 L1150,5 L1160,20 L1160,55 L1180,55 L1180,90 L1280,90 C1280,60 1340,60 1340,90 L1440,90 L1440,120 Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- SECTION 2: TENTANG TRI HITA KARANA & MODERASI BERAGAMA -->
+        <section id="tentang-thk" class="py-16 md:py-24 bg-white border-y border-forest/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Gambar Kiri -->
+                <div class="lg:col-span-5">
+                    <div class="arch-frame overflow-hidden shadow-xl aspect-[4/3] bg-forest">
+                        <img src="./assets/lombok_thk.jpg" alt="Warisan Budaya & Toleransi Lombok" class="w-full h-full object-cover" >
+                    </div>
+                </div>
+                
+                <!-- Narasi Kanan -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-gold">
+                        <span class="w-6 h-[2px] bg-gold"></span>
+                        <span>Landasan Konseptual</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest leading-tight">
+                        Menjembatani literasi budaya lokal & ruang <span class="text-gold">sakral.</span>
+                    </h2>
+                    <p class="text-forest/75 text-sm sm:text-base leading-relaxed">
+                        Banyak situs warisan religi di Lombok memiliki aturan adat ketat yang membatasi akses fisik pengunjung umum ke area inti. Melalui pendekatan <strong>Virtual Field Trip</strong>, pelajar dan masyarakat dapat mempelajari filosofi arsitektur ibadah (<strong>Parahyangan</strong>) sekaligus tradisi kerukunan lintas iman (<strong>Pawongan</strong>) tanpa mengurangi kesakralan tempat ibadah.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-cream border border-forest/10">
+                            <p class="text-xs font-bold text-forest uppercase tracking-wider mb-1">01. Dimensi Parahyangan</p>
+                            <p class="text-xs text-forest/75 leading-relaxed">Penghormatan kesakralan rumah ibadah, filosofi arsitektur tradisional, dan komitmen kebangsaan.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cream border border-forest/10">
+                            <p class="text-xs font-bold text-gold uppercase tracking-wider mb-1">02. Dimensi Pawongan</p>
+                            <p class="text-xs text-forest/75 leading-relaxed">Toleransi aktif, penerimaan tradisi lokal, dan harmoni hidup berdampingan antarumat beragama.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KATALOG DESTINASI VIRTUAL TOUR 360° -->
+        <section id="katalog-situs" class="py-16 md:py-24 bg-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-forest/70 mb-2">
+                            <span class="w-6 h-[2px] bg-gold"></span>
+                            <span>Pilih Perjalananmu</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">
+                            Jelajahi situs religi Lombok <span class="text-gold">Virtual Tour 360°.</span>
+                        </h2>
+                    </div>
+                    <p class="text-xs text-forest/70 max-w-xs">
+                        Klik salah satu kartu destinasi untuk membaca konteks sejarah dan memulai simulasi 360°.
+                    </p>
+                </div>
+
+                <!-- Grid 3 Kartu Destinasi -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    
+                    <!-- Kartu 1: Bayan Beleq -->
+                    <div onclick="openDetailView('bayan')" class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/4.3] bg-forest cursor-pointer">
+                        <img src="./assets/bayan_tmb.jpg" alt="Masjid Kuno Bayan Beleq" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-cream">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-gold block mb-1">Parahyangan • Lombok Utara</span>
+                                <h3 class="font-serif text-xl font-bold leading-snug">Masjid Kuno Bayan Beleq</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border border-cream/60 flex flex-col items-center justify-center shrink-0 group-hover:bg-gold group-hover:border-gold group-hover:text-forest transition">
+                                <span class="text-[9px] font-extrabold leading-none">VR</span>
+                                <span class="text-[8px] leading-none mt-0.5">360°</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Islamic Center NTB -->
+                    <div onclick="openDetailView('islamic')" class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/4.3] bg-forest cursor-pointer">
+                        <img src="./assets/islamic_tmb.jpg" alt="Islamic Center NTB" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-cream">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-gold block mb-1">Parahyangan • Kota Mataram</span>
+                                <h3 class="font-serif text-xl font-bold leading-snug">Masjid Hubbul Wathan NTB</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border border-cream/60 flex flex-col items-center justify-center shrink-0 group-hover:bg-gold group-hover:border-gold group-hover:text-forest transition">
+                                <span class="text-[9px] font-extrabold leading-none">VR</span>
+                                <span class="text-[8px] leading-none mt-0.5">360°</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3: Pura Lingsar -->
+                    <div onclick="openDetailView('lingsar')" class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/4.3] bg-forest cursor-pointer">
+                        <img src="./assets/lingsar_tmb.jpg" alt="Pura Lingsar Lombok" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-cream">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-gold block mb-1">Pawongan • Lombok Barat</span>
+                                <h3 class="font-serif text-xl font-bold leading-snug">Pura Lingsar & Kemaliq</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border border-cream/60 flex flex-col items-center justify-center shrink-0 group-hover:bg-gold group-hover:border-gold group-hover:text-forest transition">
+                                <span class="text-[9px] font-extrabold leading-none">VR</span>
+                                <span class="text-[8px] leading-none mt-0.5">360°</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== TAMPILAN 2: DETAIL KONTEKS SITUS (SEBELUM MASUK VR) ==================== -->
+    <section id="detail-view" class="hidden min-h-[calc(100vh-80px)] py-10 md:py-16 bg-cream">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <!-- Tombol Kembali -->
+            <button onclick="showHomeView()" class="inline-flex items-center gap-2 text-xs font-semibold text-forest/70 hover:text-forest mb-8 transition cursor-pointer">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Kembali ke daftar destinasi</span>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Kolom Kiri: Preview Melengkung dengan Tombol Mulai Virtual Tour -->
+                <div class="lg:col-span-6">
+                    <div class="arch-frame overflow-hidden shadow-2xl border-4 border-white bg-forest aspect-[4/3] relative group">
+                        <img id="detail-img" src="" alt="Preview Situs" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-forest/40 flex flex-col items-center justify-center p-4 text-center">
+                            <div class="w-14 h-14 rounded-full border-2 border-cream/80 bg-forest/60 backdrop-blur-xs flex flex-col items-center justify-center text-cream mb-3">
+                                <span class="text-xs font-extrabold">VR</span>
+                                <span class="text-[10px]">360°</span>
+                            </div>
+                            <button onclick="launchVRExperience()" class="bg-forest hover:bg-gold hover:text-forest text-cream border border-cream/40 font-semibold text-xs sm:text-sm px-6 py-3 rounded-full shadow-xl transition cursor-pointer">
+                                Mulai Virtual Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Narasi Sejarah & Nilai Moderasi -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-gold">
+                        <span class="w-6 h-[2px] bg-gold"></span>
+                        <span id="detail-category">DIMENSI PARAHYANGAN</span>
+                    </div>
+                    
+                    <h1 id="detail-title" class="font-serif text-3xl sm:text-4xl font-bold text-forest leading-tight">
+                        Nama Situs Religi
+                    </h1>
+                    
+                    <p id="detail-desc-1" class="text-forest/80 text-sm leading-relaxed">
+                        Paragraf sejarah pertama.
+                    </p>
+                    <p id="detail-desc-2" class="text-forest/80 text-sm leading-relaxed">
+                        Paragraf filosofi Tri Hita Karana dan moderasi beragama.
+                    </p>
+
+                    <div class="p-4 rounded-xl bg-white border border-forest/10 space-y-1">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-gold">Fokus Indikator Moderasi Beragama:</p>
+                        <p id="detail-moderasi" class="text-xs text-forest/85 font-medium">Keterangan indikator.</p>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <button onclick="launchVRExperience()" class="bg-forest hover:bg-forestLight text-cream text-xs font-semibold px-5 py-3 rounded-full flex items-center gap-2 transition cursor-pointer">
+                            <i data-lucide="glasses" class="w-4 h-4 text-gold"></i>
+                            <span>Masuk Ruang 360° Sekarang</span>
+                        </button>
+                        <a id="detail-maps-link" href="#" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest/75 hover:text-forest transition">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold"></i>
+                            <span>Lihat di Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="main-footer" class="bg-forest text-cream/80 py-8 border-t border-gold/30 text-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Virtual Field Trip Situs Religi Pulau Lombok • Implementasi Tri Hita Karana.</p>
+            <p class="text-cream/50 text-[11px]">Aset visual panorama 360° dikurasi untuk keperluan edukasi & penelitian.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== TAMPILAN 3: VIEWPORT 360° FULLSCREEN ==================== -->
+    <div id="vr-overlay">
+        <!-- Header Minimalis di dalam VR -->
+        <div id="vr-top-bar" class="fixed top-4 left-4 right-4 z-50 flex items-center justify-between pointer-events-none">
+            <div class="bg-forest/90 backdrop-blur-md border border-gold/40 px-4 py-2 rounded-full text-cream pointer-events-auto shadow-lg flex items-center gap-3">
+                <button onclick="closeVRExperience()" class="text-gold hover:text-white flex items-center gap-1 text-xs font-bold cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Keluar</span>
+                </button>
+                <span class="text-cream/30">|</span>
+                <span id="vr-active-title" class="text-xs font-semibold truncate max-w-[160px] sm:max-w-xs">Masjid Kuno Bayan Beleq</span>
+            </div>
+
+            <!-- Pilihan Pindah Situs Cepat -->
+            <div class="hidden md:flex items-center gap-1.5 bg-forest/90 backdrop-blur-md border border-gold/40 p-1 rounded-full pointer-events-auto">
+                <button onclick="switchVRScene('bayan')" id="vr-tab-bayan" class="vr-tab px-3 py-1 rounded-full text-[11px] font-semibold bg-gold text-forest cursor-pointer">Bayan Beleq</button>
+                <button onclick="switchVRScene('islamic')" id="vr-tab-islamic" class="vr-tab px-3 py-1 rounded-full text-[11px] font-semibold text-cream hover:bg-white/10 cursor-pointer">Islamic Center</button>
+                <button onclick="switchVRScene('lingsar')" id="vr-tab-lingsar" class="vr-tab px-3 py-1 rounded-full text-[11px] font-semibold text-cream hover:bg-white/10 cursor-pointer">Pura Lingsar</button>
+            </div>
+        </div>
+
+        <!-- Tombol Keluar Split-Screen VR -->
+        <button id="exit-split-btn" onclick="toggleVRMode()" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden bg-rose-600 text-white text-xs font-bold px-4 py-2 rounded-full shadow-xl border border-white/40 cursor-pointer">
+            Keluar Mode VR Cardboard
+        </button>
+
+        <!-- Canvas Panorama 360° -->
+        <div id="vr-container">
+            <div id="panorama-left" class="panorama-view"></div>
+            <div id="panorama-right" class="panorama-view"></div>
+        </div>
+
+        <!-- FLOATING TOOLBAR BAWAH (Gaya Minimalis Referensi Gambar 5) -->
+        <div id="vr-bottom-toolbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 bg-forest/90 backdrop-blur-md border border-gold/40 px-4 py-2.5 rounded-full shadow-2xl">
+            <!-- Tombol Mode VR Cardboard -->
+            <button onclick="toggleVRMode()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-cream flex items-center justify-center transition cursor-pointer" title="Mode Kacamata VR (Split-Screen)">
+                <i data-lucide="glasses" class="w-4 h-4"></i>
+            </button>
+            <!-- Tombol Fullscreen -->
+            <button onclick="toggleFullScreen()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-cream flex items-center justify-center transition cursor-pointer" title="Layar Penuh">
+                <i data-lucide="maximize" class="w-4 h-4"></i>
+            </button>
+            <!-- Tombol Audio Narasi -->
+            <button id="btn-audio" onclick="toggleAudioGuide()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-cream flex items-center justify-center transition cursor-pointer" title="Dengar Narasi Pemandu">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <!-- Tombol Sensor Gyroscope -->
+            <button id="btn-gyro" onclick="toggleGyroscope()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-cream flex items-center justify-center transition cursor-pointer" title="Sensor Gerak HP (Gyroscope)">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+            </button>
+            <!-- Tombol Auto Rotate -->
+            <button id="btn-rotate" onclick="toggleAutoRotate()" class="w-9 h-9 rounded-full bg-gold text-forest flex items-center justify-center transition cursor-pointer" title="Putar Otomatis">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL INFORMASI HOTSPOT THK ==================== -->
+    <div id="info-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-cream border-2 border-gold max-w-md w-full rounded-2xl p-6 text-forest shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <span id="modal-tag" class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-forest text-gold">
+                    Dimensi Parahyangan
+                </span>
+                <button onclick="closeInfoModal()" class="text-forest/60 hover:text-forest cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <h3 id="modal-title" class="font-serif text-xl font-bold mb-2">Judul Hotspot</h3>
+            <p id="modal-desc" class="text-forest/80 text-xs sm:text-sm leading-relaxed mb-4">Deskripsi lengkap.</p>
+            <div class="bg-white border border-forest/10 rounded-xl p-3.5 mb-5">
+                <p class="text-[11px] font-bold text-gold uppercase mb-1">Nilai Moderasi Beragama:</p>
+                <p id="modal-moderasi" class="text-xs text-forest/85">Keterangan nilai moderasi.</p>
+            </div>
+            <button onclick="closeInfoModal()" class="w-full bg-forest hover:bg-forestLight text-cream text-xs font-semibold py-3 rounded-full transition cursor-pointer">
+                Tutup & Lanjutkan Eksplorasi
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KUIS REFLEKSI (5 SOAL) ==================== -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-cream border-2 border-gold max-w-lg w-full rounded-2xl p-6 text-forest shadow-2xl">
+            <div class="flex items-center justify-between mb-4 border-b border-forest/10 pb-3">
+                <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="award" class="w-5 h-5 text-gold"></i>
+                    <span>Kuis Refleksi Tri Hita Karana</span>
+                </h3>
+                <button onclick="closeQuizModal()" class="text-forest/60 hover:text-forest cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="quiz-body">
+                <div class="flex justify-between items-center text-[11px] font-semibold text-forest/65 mb-2">
+                    <span id="quiz-progress">Soal 1 dari 5</span>
+                    <span id="quiz-dimensi" class="text-gold font-bold">Dimensi: Parahyangan</span>
+                </div>
+                <p id="quiz-question" class="text-sm font-bold text-forest leading-relaxed mb-4">Pertanyaan...</p>
+                <div id="quiz-options" class="space-y-2.5 mb-4"></div>
+                <div id="quiz-feedback" class="text-xs p-3 rounded-xl hidden mb-4"></div>
+                <button id="btn-next-question" onclick="nextQuestion()" class="w-full hidden bg-forest hover:bg-forestLight text-cream text-xs font-semibold py-3 rounded-full transition cursor-pointer">
+                    Soal Berikutnya
+                </button>
+            </div>
+
+            <div id="quiz-result" class="hidden text-center py-4">
+                <div class="w-16 h-16 rounded-full bg-forest text-gold flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <span id="final-score" class="font-serif text-2xl font-bold">100</span>
+                </div>
+                <h4 class="font-serif text-xl font-bold mb-1">Evaluasi Selesai!</h4>
+                <p id="score-message" class="text-xs text-forest/80 leading-relaxed mb-5 px-2"></p>
+                <div class="flex gap-2">
+                    <button onclick="resetQuiz()" class="flex-1 bg-white border border-forest/20 hover:bg-forest/5 text-forest text-xs font-semibold py-2.5 rounded-full cursor-pointer">
+                        Ulangi Kuis
+                    </button>
+                    <button onclick="closeQuizModal()" class="flex-1 bg-forest text-cream text-xs font-semibold py-2.5 rounded-full cursor-pointer">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== WIDGET VIRTUAL ASSISTANT: NOSA GUIDE ==================== -->
+    <div id="nosa-assistant-wrapper" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        
+        <!-- Panel Chat NOSA Guide -->
+        <div id="nosa-chat-panel" class="hidden mb-3 w-[320px] sm:w-[360px] bg-cream border-2 border-gold rounded-2xl shadow-2xl overflow-hidden flex-col transition-all">
+            
+            <!-- Header Panel -->
+            <div class="bg-forest text-cream px-4 py-3 flex items-center justify-between border-b border-gold/40">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-gold text-forest flex items-center justify-center font-bold shadow">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold tracking-wide text-gold">NOSA Guide</h4>
+                        <p class="text-[10px] text-cream/80 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Asisten Virtual THK & Lombok
+                        </p>
+                    </div>
+                </div>
+                <button onclick="toggleNosaChat()" class="text-cream/70 hover:text-gold p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Area Riwayat Percakapan -->
+            <div id="nosa-messages" class="p-3.5 h-64 overflow-y-auto space-y-3 text-xs bg-cream/90">
+                <!-- Pesan Pembuka Default -->
+                <div class="flex items-start gap-2">
+                    <div class="w-6 h-6 rounded-full bg-forest text-gold flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">N</div>
+                    <div class="bg-white border border-forest/15 text-forest p-3 rounded-2xl rounded-tl-none shadow-xs leading-relaxed">
+                        Halo! Saya <strong>NOSA Guide</strong>, pemandu virtual Anda. Tanyakan apa saja seputar situs religi Lombok, nilai <em>Tri Hita Karana</em>, atau <em>Moderasi Beragama</em>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilihan Pertanyaan Cepat (Quick Prompts) -->
+            <div class="px-3 py-2 bg-white/80 border-t border-forest/10 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="askQuickQuestion('Kenapa pengunjung dilarang masuk ke Bayan Beleq?')" class="shrink-0 text-[10px] font-semibold bg-forest/5 hover:bg-gold/20 text-forest border border-forest/15 px-2.5 py-1 rounded-full transition cursor-pointer">
+                    Aturan Bayan Beleq?
+                </button>
+                <button onclick="askQuickQuestion('Apa makna Perang Topat di Pura Lingsar?')" class="shrink-0 text-[10px] font-semibold bg-forest/5 hover:bg-gold/20 text-forest border border-forest/15 px-2.5 py-1 rounded-full transition cursor-pointer">
+                    Makna Perang Topat?
+                </button>
+                <button onclick="askQuickQuestion('Apa hubungan Parahyangan dan Pawongan?')" class="shrink-0 text-[10px] font-semibold bg-forest/5 hover:bg-gold/20 text-forest border border-forest/15 px-2.5 py-1 rounded-full transition cursor-pointer">
+                    Nilai THK?
+                </button>
+            </div>
+
+            <!-- Input Pertanyaan -->
+            <form onsubmit="handleNosaSubmit(event)" class="p-2.5 bg-white border-t border-forest/10 flex items-center gap-2">
+                <input type="text" id="nosa-input" placeholder="Tanya pemandu virtual..." class="flex-1 text-xs bg-cream/70 border border-forest/15 rounded-full px-3.5 py-2 text-forest focus:outline-none focus:border-gold" autocomplete="off">
+                <button type="submit" class="w-8 h-8 rounded-full bg-forest hover:bg-forestLight text-gold flex items-center justify-center shrink-0 transition cursor-pointer">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Tombol Pemicu Melayang (Floating Button) -->
+        <button id="nosa-trigger-btn" onclick="toggleNosaChat()" class="bg-forest hover:bg-forestLight text-cream border-2 border-gold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 transition transform hover:scale-105 cursor-pointer">
+            <div class="w-6 h-6 rounded-full bg-gold text-forest flex items-center justify-center">
+                <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="text-xs font-bold tracking-wide">Tanya NOSA Guide</span>
+        </button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // DATA 3 SITUS RELIGI LOMBOK
+        // Ganti URL 'panorama' dengan file lokal foto 360° (contoh: './assets/bayan.jpg')
+        const sitesData = {
+            bayan: {
+                category: "DIMENSI PARAHYANGAN & ADAT • LOMBOK UTARA",
+                title: "Masjid Kuno Bayan Beleq",
+                previewImg: "./assets/bayan_tmb.jpg",
+                mapsUrl: "https://maps.google.com/?q=Masjid+Kuno+Bayan+Beleq+Lombok",
+                desc1: "Didirikan pada abad ke-16 di Desa Bayan, Lombok Utara, Masjid Kuno Bayan Beleq merupakan masjid tertua yang menjadi saksi awal syiar Islam di Pulau Lombok. Bangunannya mempertahankan struktur tradisional berupa dinding anyaman bambu, tiang kayu tanpa paku, dan atap tumpang berbahan ijuk.",
+                desc2: "Karena memiliki aturan adat yang ketat, pengunjung umum tidak diperkenankan memasuki area inti masjid kecuali pada waktu ritual adat tertentu. Virtual Field Trip ini menjembatani akses literasi budaya tanpa mengurangi kesakralan ruang ibadah.",
+                moderasi: "Penghormatan terhadap batas kesakralan ruang ibadah serta akulturasi ajaran spiritual dengan kearifan lokal adat Bayan.",
+                panorama: "./assets/bayan.jpg",
+                narration: "Selamat datang di Masjid Kuno Bayan Beleq, masjid tertua di Pulau Lombok yang berdiri sejak abad ke-16. Melalui teknologi WebVR ini, Anda dapat mengamati arsitektur sakral bambu dan atap ijuk secara dekat tanpa melanggar aturan adat setempat.",
+                hotspots: [
+                    {
+                        pitch: 5, yaw: 110, type: "Parahyangan", label: "1",
+                        title: "Kesakralan Ruang Inti & Hukum Adat",
+                        desc: "Area dalam Masjid Kuno Bayan Beleq hanya dibuka pada hari-hari besar adat tertentu oleh para pemangku adat (Kiai). Simulasi 360° menjaga kesakralan fisik sekaligus memenuhi tujuan edukasi.",
+                        moderasi: "Menghormati aturan lokal dan menjaga kesucian tempat ibadah."
+                    },
+                    {
+                        pitch: -8, yaw: 210, type: "Pawongan", label: "2",
+                        title: "Arsitektur Bambu & Atap Tumpang",
+                        desc: "Struktur bangunan menyatu dengan alam Lombok menggunakan bambu dan ijuk, mencerminkan harmoni antara nilai spiritualitas Islam dengan tradisi arsitektur masyarakat Sasak.",
+                        moderasi: "Penerimaan terhadap budaya lokal yang tidak bertentangan dengan nilai agama."
+                    }
+                ]
+            },
+            islamic: {
+                category: "DIMENSI PARAHYANGAN & KEBANGSAAN • MATARAM",
+                title: "Masjid Hubbul Wathan Islamic Center NTB",
+                previewImg: "./assets/islamic_tmb.jpg",
+                mapsUrl: "https://maps.google.com/?q=Islamic+Center+NTB+Mataram",
+                desc1: "Terletak di jantung Kota Mataram, Masjid Raya Hubbul Wathan Islamic Center NTB menjadi ikon wisata religi modern di Nusa Tenggara Barat dengan menara setinggi 99 meter yang melambangkan Asmaul Husna.",
+                desc2: "Penamaan 'Hubbul Wathan' yang bermakna Cinta Tanah Air menegaskan bahwa nilai spiritualitas keagamaan berjalan beriringan dengan semangat persatuan bangsa, diperkaya ornamen motif batik Sasambo (Sasak, Samawa, Mbojo).",
+                moderasi: "Komitmen kebangsaan serta persatuan dalam keberagaman etnis dan budaya lokal NTB.",
+                panorama: "./assets/islamic.jpg",
+                narration: "Anda berada di Masjid Hubbul Wathan Islamic Center NTB di Kota Mataram. Nama Hubbul Wathan berarti Cinta Tanah Air, menjadi simbol kuat perpaduan nilai spiritualitas dan komitmen kebangsaan di Nusa Tenggara Barat.",
+                hotspots: [
+                    {
+                        pitch: 12, yaw: 45, type: "Parahyangan", label: "1",
+                        title: "Filosofi Nama 'Hubbul Wathan'",
+                        desc: "Hubbul Wathan berarti Cinta Tanah Air. Penamaan ini menjadi pengingat bahwa ketaatan beragama tidak pernah bertentangan dengan kecintaan terhadap negara.",
+                        moderasi: "Komitmen kebangsaan sebagai pilar utama moderasi beragama."
+                    },
+                    {
+                        pitch: -4, yaw: -65, type: "Pawongan", label: "2",
+                        title: "Ornamen Batik Sasambo",
+                        desc: "Kubah utama dihiasi corak batik khas tiga suku besar di NTB (Sasak, Samawa, dan Mbojo), menjadikan masjid ini ruang inklusif yang merangkul identitas seluruh masyarakat daerah.",
+                        moderasi: "Harmoni sosial dan penghormatan terhadap keragaman budaya daerah."
+                    }
+                ]
+            },
+            lingsar: {
+                category: "DIMENSI PAWONGAN & TOLERANSI • LOMBOK BARAT",
+                title: "Kompleks Pura Lingsar & Kemaliq",
+                previewImg: "./assets/lingsar_tmb.jpg",
+                mapsUrl: "https://maps.google.com/?q=Pura+Lingsar+Lombok+Barat",
+                desc1: "Didirikan sekitar tahun 1714 di Lombok Barat, Pura Lingsar merupakan monumen hidup kerukunan antarumat beragama di Pulau Lombok. Dalam satu kawasan yang sama terdapat Pura Gaduh bagi umat Hindu dan Kemaliq bagi umat Islam Sasak.",
+                desc2: "Setiap tahun, kedua komunitas berkumpul merayakan tradisi Perang Topat—ritual saling melempar ketupat sebagai ungkapan syukur atas kesuburan alam sekaligus simbol persaudaraan lintas iman.",
+                moderasi: "Toleransi aktif, anti-kekerasan, dan kohesi sosial antarumat beragama melalui tradisi bersama.",
+                panorama: "./assets/lingsar.jpg",
+                narration: "Selamat datang di Pura Lingsar, simbol kerukunan lintas iman di Pulau Lombok. Dalam satu kompleks yang sama, umat Hindu dan umat Islam Sasak hidup berdampingan secara damai selama berabad-abad.",
+                hotspots: [
+                    {
+                        pitch: 4, yaw: 145, type: "Pawongan", label: "1",
+                        title: "Pura Gaduh & Kemaliq dalam Satu Kawasan",
+                        desc: "Keberadaan dua tempat suci berbeda keyakinan dalam satu kompleks menunjukkan kematangan toleransi masyarakat Lombok sejak abad ke-18.",
+                        moderasi: "Toleransi dan penghormatan terhadap ruang ibadah pemeluk agama lain."
+                    },
+                    {
+                        pitch: -8, yaw: -115, type: "Pawongan", label: "2",
+                        title: "Ritual Budaya Perang Topat",
+                        desc: "Tradisi saling melempar ketupat antarwarga Hindu dan Islam menjadi sarana mempererat tali persaudaraan dan menolak segala bentuk konflik sosial.",
+                        moderasi: "Anti-kekerasan dan pelestarian tradisi lokal pemersatu umat."
+                    }
+                ]
+            }
+        };
+
+        // 5 SOAL KUIS REFLEKSI
+        const quizQuestions = [
+            {
+                dimensi: "Parahyangan & Aksesibilitas",
+                question: "Mengapa teknologi WebVR sangat tepat diterapkan pada situs seperti Masjid Kuno Bayan Beleq?",
+                options: [
+                    "Karena bangunan masjid sudah tidak lagi difungsikan oleh warga",
+                    "Memberikan akses edukasi visual tanpa melanggar aturan adat yang membatasi orang luar masuk ke ruang sakral",
+                    "Menggantikan kewajiban ritual adat masyarakat Bayan"
+                ],
+                correct: 1,
+                explanation: "Tepat! WebVR menjaga kesakralan ruang ibadah (Parahyangan) sekaligus membuka akses literasi budaya."
+            },
+            {
+                dimensi: "Pawongan & Toleransi",
+                question: "Keunikan utama kompleks Pura Lingsar dan Kemaliq dalam perspektif Tri Hita Karana adalah...",
+                options: [
+                    "Menyatukan tempat ibadah umat Hindu (Pura Gaduh) dan Islam Sasak (Kemaliq) secara harmonis dalam satu kawasan",
+                    "Menjadi pusat pelabuhan perdagangan utama di Lombok Barat",
+                    "Hanya dibuka untuk penelitian arkeologi tertutup"
+                ],
+                correct: 0,
+                explanation: "Benar! Pura Lingsar adalah wujud nyata harmoni Pawongan lintas iman di Lombok."
+            },
+            {
+                dimensi: "Moderasi Beragama",
+                question: "Tradisi 'Perang Topat' yang digelar bersama oleh umat Hindu dan Islam di Lingsar mencerminkan nilai...",
+                options: [
+                    "Persaingan antar kelompok masyarakat",
+                    "Anti-kekerasan, toleransi, dan penerimaan terhadap tradisi lokal pemersatu",
+                    "Penyeragaman tata cara ritual ibadah"
+                ],
+                correct: 1,
+                explanation: "Tepat! Perang Topat adalah simbol syukur dan persaudaraan damai tanpa kekerasan."
+            },
+            {
+                dimensi: "Komitmen Kebangsaan",
+                question: "Nama 'Hubbul Wathan' pada Masjid Raya Islamic Center NTB mengandung pesan moderasi beragama berupa...",
+                options: [
+                    "Cinta Tanah Air sebagai bagian yang selaras dengan nilai spiritualitas",
+                    "Kewajiban membangun menara tinggi di setiap daerah",
+                    "Pemisahan antara budaya lokal dan kehidupan beragama"
+                ],
+                correct: 0,
+                explanation: "Benar! Hubbul Wathan menegaskan keselarasan antara ketaatan beragama dan cinta tanah air."
+            },
+            {
+                dimensi: "Akulturasi Budaya",
+                question: "Penggunaan motif batik Sasambo di Islamic Center NTB serta struktur bambu-ijuk di Masjid Bayan Beleq menunjukkan bahwa...",
+                options: [
+                    "Nilai spiritualitas menolak unsur seni daerah",
+                    "Ajaran agama dapat berakulturasi harmonis dengan kearifan budaya lokal (Pawongan & Palemahan)",
+                    "Material modern tidak boleh digunakan di Lombok"
+                ],
+                correct: 1,
+                explanation: "Sempurna! Akulturasi arsitektur lokal membuktikan sikap akomodatif terhadap budaya daerah."
+            }
+        ];
+
+        let selectedSiteKey = 'bayan';
+        let viewerLeft = null, viewerRight = null;
+        let isSpeaking = false, isGyroActive = false, isVRMode = false, isAutoRotating = true;
+        let syncInterval = null;
+        let currentQIndex = 0, userScore = 0, answeredCurrent = false;
+
+        // NAVIGASI ANTAR TAMPILAN (BERANDA <-> DETAIL SITUS)
+        function showHomeView() {
+            document.getElementById('detail-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openDetailView(siteKey) {
+            selectedSiteKey = siteKey;
+            const site = sitesData[siteKey];
+            
+            document.getElementById('detail-category').innerText = site.category;
+            document.getElementById('detail-title').innerText = site.title;
+            document.getElementById('detail-img').src = site.previewImg;
+            document.getElementById('detail-desc-1').innerText = site.desc1;
+            document.getElementById('detail-desc-2').innerText = site.desc2;
+            document.getElementById('detail-moderasi').innerText = site.moderasi;
+            document.getElementById('detail-maps-link').href = site.mapsUrl;
+
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // MEMBUKA VIEWPORT 360° PENUH (TAHAP 3)
+        function createCustomHotspot(hotSpotDiv, args) {
+            hotSpotDiv.classList.add('custom-hotspot');
+            hotSpotDiv.innerHTML = `<span>${args.label}</span>`;
+            hotSpotDiv.onclick = () => { if (!isVRMode) openInfoModal(args); };
+        }
+
+        function buildScenes(withHotspots) {
+            const scenes = {};
+            for (const [key, data] of Object.entries(sitesData)) {
+                scenes[key] = {
+                    type: "equirectangular",
+                    panorama: data.panorama,
+                    autoLoad: true,
+                    hfov: 110,
+                    hotSpots: withHotspots ? data.hotspots.map(hs => ({
+                        pitch: hs.pitch, yaw: hs.yaw,
+                        createTooltipFunc: createCustomHotspot,
+                        createTooltipArgs: hs
+                    })) : []
+                };
+            }
+            return scenes;
+        }
+
+        function launchVRExperience() {
+            document.getElementById('vr-overlay').style.display = 'block';
+            document.getElementById('vr-active-title').innerText = sitesData[selectedSiteKey].title;
+            updateVRTabUI(selectedSiteKey);
+
+            if (!viewerLeft) {
+                viewerLeft = pannellum.viewer('panorama-left', {
+                    default: { firstScene: selectedSiteKey, sceneFadeDuration: 800, autoRotate: -1.5 },
+                    scenes: buildScenes(true)
+                });
+                viewerRight = pannellum.viewer('panorama-right', {
+                    default: { firstScene: selectedSiteKey, sceneFadeDuration: 800, autoRotate: -1.5 },
+                    scenes: buildScenes(false)
+                });
+            } else {
+                viewerLeft.loadScene(selectedSiteKey);
+                viewerRight.loadScene(selectedSiteKey);
+            }
+        }
+
+        function closeVRExperience() {
+            stopAudioGuide();
+            if (isVRMode) toggleVRMode();
+            document.getElementById('vr-overlay').style.display = 'none';
+        }
+
+        function switchVRScene(siteKey) {
+            if (selectedSiteKey === siteKey) return;
+            stopAudioGuide();
+            selectedSiteKey = siteKey;
+            viewerLeft.loadScene(siteKey);
+            viewerRight.loadScene(siteKey);
+            document.getElementById('vr-active-title').innerText = sitesData[siteKey].title;
+            updateVRTabUI(siteKey);
+        }
+
+        function updateVRTabUI(activeKey) {
+            document.querySelectorAll('.vr-tab').forEach(btn => {
+                btn.classList.remove('bg-gold', 'text-forest');
+                btn.classList.add('text-cream', 'hover:bg-white/10');
+            });
+            const activeBtn = document.getElementById(`vr-tab-${activeKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-cream', 'hover:bg-white/10');
+                activeBtn.classList.add('bg-gold', 'text-forest');
+            }
+        }
+
+        // KONTROL TOOLBAR VR (CARDBOARD, FULLSCREEN, AUDIO, GYRO, AUTO-ROTATE)
+        function toggleVRMode() {
+            isVRMode = !isVRMode;
+            const container = document.getElementById('vr-container');
+            const topBar = document.getElementById('vr-top-bar');
+            const bottomBar = document.getElementById('vr-bottom-toolbar');
+            const exitBtn = document.getElementById('exit-split-btn');
+
+            if (isVRMode) {
+                container.classList.add('split-mode');
+                topBar.classList.add('hidden');
+                bottomBar.classList.add('hidden');
+                exitBtn.classList.remove('hidden');
+                document.getElementById('nosa-assistant-wrapper').classList.add('hidden');
+                if (!isGyroActive) toggleGyroscope();
+
+                setTimeout(() => {
+                    viewerLeft.resize();
+                    viewerRight.resize();
+                    syncInterval = setInterval(() => {
+                        viewerRight.setPitch(viewerLeft.getPitch(), false);
+                        viewerRight.setYaw(viewerLeft.getYaw(), false);
+                        viewerRight.setHfov(viewerLeft.getHfov(), false);
+                    }, 30);
+                }, 100);
+            } else {
+                container.classList.remove('split-mode');
+                topBar.classList.remove('hidden');
+                bottomBar.classList.remove('hidden');
+                exitBtn.classList.add('hidden');
+                document.getElementById('nosa-assistant-wrapper').classList.remove('hidden');
+                clearInterval(syncInterval);
+                setTimeout(() => viewerLeft.resize(), 100);
+            }
+        }
+
+        function toggleFullScreen() {
+            const elem = document.getElementById('vr-overlay');
+            if (!document.fullscreenElement) {
+                elem.requestFullscreen().catch(err => console.log(err));
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function toggleGyroscope() {
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission()
+                    .then(res => { if (res === 'granted') applyGyro(); })
+                    .catch(console.error);
+            } else {
+                applyGyro();
+            }
+        }
+
+        function applyGyro() {
+            isGyroActive = !isGyroActive;
+            const btn = document.getElementById('btn-gyro');
+            if (isGyroActive) {
+                viewerLeft.startOrientation();
+                btn.classList.add('bg-gold', 'text-forest');
+                btn.classList.remove('bg-white/10', 'text-cream');
+            } else {
+                viewerLeft.stopOrientation();
+                btn.classList.remove('bg-gold', 'text-forest');
+                btn.classList.add('bg-white/10', 'text-cream');
+            }
+        }
+
+        function toggleAutoRotate() {
+            isAutoRotating = !isAutoRotating;
+            const btn = document.getElementById('btn-rotate');
+            if (isAutoRotating) {
+                viewerLeft.startAutoRotate(-1.5);
+                btn.classList.add('bg-gold', 'text-forest');
+                btn.classList.remove('bg-white/10', 'text-cream');
+            } else {
+                viewerLeft.stopAutoRotate();
+                btn.classList.remove('bg-gold', 'text-forest');
+                btn.classList.add('bg-white/10', 'text-cream');
+            }
+        }
+
+        // FUNGSI PEMILIH SUARA BAHASA INDONESIA SECARA EKSPLISIT
+        let indonesianVoice = null;
+
+        function loadIndonesianVoice() {
+            const voices = window.speechSynthesis.getVoices();
+            // Prioritaskan suara Google Bahasa Indonesia atau kode bahasa id-ID / id_ID
+            indonesianVoice = voices.find(v => 
+                v.lang.toLowerCase().includes('id-id') || 
+                v.lang.toLowerCase().includes('id_id') || 
+                v.name.toLowerCase().includes('indonesia')
+            ) || null;
+        }
+
+        if ('speechSynthesis' in window) {
+            loadIndonesianVoice();
+            window.speechSynthesis.onvoiceschanged = loadIndonesianVoice;
+        }
+
+        // PERBARUI FUNGSI AUDIO GUIDE DI TOOLBAR VR
+        function toggleAudioGuide() {
+            if (!('speechSynthesis' in window)) return;
+            const btn = document.getElementById('btn-audio');
+            if (isSpeaking) {
+                stopAudioGuide();
+            } else {
+                window.speechSynthesis.cancel();
+                loadIndonesianVoice(); // Pastikan daftar suara sudah termuat
+
+                const utterance = new SpeechSynthesisUtterance(sitesData[selectedSiteKey].narration);
+                utterance.lang = 'id-ID';
+                if (indonesianVoice) {
+                    utterance.voice = indonesianVoice;
+                }
+                utterance.rate = 0.95;
+                utterance.onend = () => stopAudioGuide();
+                
+                window.speechSynthesis.speak(utterance);
+                isSpeaking = true;
+                btn.classList.add('bg-gold', 'text-forest');
+                btn.classList.remove('bg-white/10', 'text-cream');
+            }
+        }
+
+        function stopAudioGuide() {
+            window.speechSynthesis.cancel();
+            isSpeaking = false;
+            const btn = document.getElementById('btn-audio');
+            btn.classList.remove('bg-gold', 'text-forest');
+            btn.classList.add('bg-white/10', 'text-cream');
+        }
+
+        // MODAL INFO HOTSPOT
+        function openInfoModal(data) {
+            document.getElementById('modal-tag').innerText = `Dimensi ${data.type}`;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-desc').innerText = data.desc;
+            document.getElementById('modal-moderasi').innerText = data.moderasi;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // LOGIKA KUIS 5 SOAL
+        function openQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderQuestion();
+        }
+
+        function closeQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const q = quizQuestions[currentQIndex];
+            document.getElementById('quiz-progress').innerText = `Soal ${currentQIndex + 1} dari ${quizQuestions.length}`;
+            document.getElementById('quiz-dimensi').innerText = `Dimensi: ${q.dimensi}`;
+            document.getElementById('quiz-question').innerText = q.question;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C'];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn w-full text-left text-xs p-3.5 rounded-xl bg-white border border-forest/15 hover:border-gold transition cursor-pointer leading-relaxed";
+                btn.innerText = `${letters[idx]}. ${optText}`;
+                btn.onclick = () => selectOption(btn, idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('btn-next-question').classList.add('hidden');
+        }
+
+        function selectOption(selectedBtn, selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const q = quizQuestions[currentQIndex];
+            const feedback = document.getElementById('quiz-feedback');
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach((btn, idx) => {
+                if (idx === q.correct) {
+                    btn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900', 'font-semibold');
+                } else if (idx === selectedIndex && idx !== q.correct) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                }
+            });
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+            if (selectedIndex === q.correct) {
+                userScore += 20;
+                feedback.innerText = q.explanation;
+                feedback.classList.add('bg-emerald-100', 'text-emerald-900');
+            } else {
+                feedback.innerText = `Kurang tepat. ${q.explanation}`;
+                feedback.classList.add('bg-rose-100', 'text-rose-900');
+            }
+
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.innerText = (currentQIndex < quizQuestions.length - 1) ? "Soal Berikutnya" : "Lihat Skor Akhir";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < quizQuestions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                document.getElementById('quiz-body').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('final-score').innerText = userScore;
+                document.getElementById('score-message').innerText = userScore >= 80
+                    ? "Luar biasa! Pemahaman Anda terhadap nilai Parahyangan, Pawongan, dan Moderasi Beragama di Lombok sangat matang."
+                    : "Cukup baik! Silakan eksplorasi kembali setiap situs religi untuk memperdalam nilai Tri Hita Karana.";
+            }
+        }
+
+        function resetQuiz() {
+            currentQIndex = 0;
+            userScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            renderQuestion();
+        }
+        // LOGIKA VIRTUAL ASSISTANT: NOSA GUIDE
+        const nosaKnowledgeBase = [
+            {
+                keywords: ["bayan", "beleq", "masuk", "dilarang", "adat", "sakral"],
+                answer: "Masjid Kuno Bayan Beleq memiliki aturan adat ketat di mana pengunjung luar tidak diperkenankan masuk ke area inti kecuali pada ritual adat tertentu. Di sinilah peran WebVR: menjaga kesakralan ruang ibadah (dimensi Parahyangan) sekaligus memenuhi rasa ingin tahu edukatif secara virtual."
+            },
+            {
+                keywords: ["lingsar", "kemaliq", "topat", "perang", "hindu", "waktu telu"],
+                answer: "Pura Lingsar menyatukan Pura Gaduh (umat Hindu) dan Kemaliq (umat Islam Sasak) dalam satu kompleks sejak 1714. Tradisi Perang Topat (saling melempar ketupat) menjadi wujud nyata dimensi Pawongan: rasa syukur, anti-kekerasan, dan persaudaraan lintas iman."
+            },
+            {
+                keywords: ["islamic", "center", "hubbul", "wathan", "sasambo", "mataram"],
+                answer: "Nama 'Hubbul Wathan' pada Islamic Center NTB berarti Cinta Tanah Air—menegaskan bahwa spiritualitas agama selaras dengan komitmen kebangsaan. Ornamen kubahnya memadukan motif batik Sasambo (Sasak, Samawa, Mbojo) sebagai simbol persatuan etnis NTB."
+            },
+            {
+                keywords: ["thk", "tri hita karana", "parahyangan", "pawongan", "palemahan"],
+                answer: "Tri Hita Karana adalah filosofi tiga penyebab kebahagiaan: Parahyangan (harmoni manusia dengan Tuhan/kesakralan ibadah), Pawongan (harmoni sosial & toleransi antarumat), dan Palemahan (harmoni dengan alam, seperti arsitektur bambu & ijuk di Bayan Beleq)."
+            },
+            {
+                keywords: ["moderasi", "beragama", "toleransi", "indikator"],
+                answer: "Empat indikator utama Moderasi Beragama Kemenag RI yang diintegrasikan dalam tur ini adalah: (1) Komitmen Kebangsaan, (2) Toleransi, (3) Anti-Kekerasan, dan (4) Penerimaan terhadap Tradisi Lokal."
+            },
+            {
+                keywords: ["halo", "hai", "siapa", "nosa", "bantu"],
+                answer: "Halo! Saya NOSA Guide, asisten virtual untuk eksplorasi situs warisan religi Pulau Lombok. Silakan pilih lokasi tur atau tanyakan makna sejarah, arsitektur, maupun nilai Tri Hita Karana di sini."
+            }
+        ];
+
+        let isNosaOpen = false;
+
+        function toggleNosaChat() {
+            isNosaOpen = !isNosaOpen;
+            const panel = document.getElementById('nosa-chat-panel');
+            if (isNosaOpen) {
+                panel.classList.remove('hidden');
+                panel.classList.add('flex');
+                lucide.createIcons();
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            }
+        }
+
+        function askQuickQuestion(questionText) {
+            document.getElementById('nosa-input').value = questionText;
+            handleNosaSubmit(new Event('submit'));
+        }
+
+        function handleNosaSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('nosa-input');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            appendNosaMessage('user', userText);
+            input.value = '';
+
+            // Cari jawaban paling relevan berdasarkan kata kunci
+            setTimeout(() => {
+                const reply = generateNosaReply(userText);
+                appendNosaMessage('bot', reply);
+            }, 350);
+        }
+
+        function generateNosaReply(query) {
+            const lowerQuery = query.toLowerCase();
+            let bestMatch = null;
+            let highestScore = 0;
+
+            nosaKnowledgeBase.forEach(item => {
+                let score = 0;
+                item.keywords.forEach(kw => {
+                    if (lowerQuery.includes(kw)) score++;
+                });
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestMatch = item.answer;
+                }
+            });
+
+            if (bestMatch) return bestMatch;
+
+            // Jawaban kontekstual sesuai situs yang sedang dibuka
+            const activeSite = sitesData[selectedSiteKey];
+            return `Saat ini Anda sedang mengamati konteks <strong>${activeSite.title}</strong>. Situs ini menonjolkan ${activeSite.moderasi.toLowerCase()} Anda juga bisa mengklik titik lingkaran bernomor di dalam layar 360° untuk detail lebih lanjut.`;
+        }
+
+        function appendNosaMessage(sender, htmlText) {
+            const container = document.getElementById('nosa-messages');
+            const msgDiv = document.createElement('div');
+
+            if (sender === 'user') {
+                msgDiv.className = "flex justify-end";
+                msgDiv.innerHTML = `
+                    <div class="bg-forest text-cream p-3 rounded-2xl rounded-tr-none max-w-[82%] shadow-xs leading-relaxed">
+                        ${htmlText}
+                    </div>
+                `;
+            } else {
+                const plainText = htmlText.replace(/<[^>]*>?/gm, '');
+                msgDiv.className = "flex items-start gap-2";
+                msgDiv.innerHTML = `
+                    <div class="w-6 h-6 rounded-full bg-forest text-gold flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">N</div>
+                    <div class="bg-white border border-forest/15 text-forest p-3 rounded-2xl rounded-tl-none max-w-[85%] shadow-xs leading-relaxed">
+                        <p>${htmlText}</p>
+                        <button onclick="speakNosaText(\`${plainText}\`)" class="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-gold hover:text-forest transition cursor-pointer">
+                            <i data-lucide="volume-2" class="w-3 h-3"></i>
+                            <span>Dengarkan Suara</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function speakNosaText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            loadIndonesianVoice();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'id-ID';
+            if (indonesianVoice) {
+                utterance.voice = indonesianVoice;
+            }
+            utterance.rate = 0.95;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
