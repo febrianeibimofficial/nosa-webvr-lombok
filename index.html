@@ -114,6 +114,28 @@
             background: #D4A017;
             color: #163020;
         }
+        /* Hotspot Panah Navigasi untuk Berjalan (Multi-Scene) */
+        .custom-hotspot.nav-hotspot {
+            background: rgba(255, 255, 255, 0.45);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            color: #163020;
+            height: 54px;
+            width: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Efek 3D agar lingkaran tampak rebah menempel di tanah */
+            transform: perspective(180px) rotateX(60deg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            transition: all 0.25s ease;
+        }
+        .custom-hotspot.nav-hotspot:hover {
+            background: rgba(212, 160, 23, 0.9);
+            border-color: #ffffff;
+            color: #163020;
+            transform: perspective(180px) rotateX(60deg) scale(1.15);
+        }
         .pnlm-controls-container {
             display: none !important;
         }
@@ -630,7 +652,6 @@
         lucide.createIcons();
 
         // DATA 3 SITUS RELIGI LOMBOK
-        // Ganti URL 'panorama' dengan file lokal foto 360° (contoh: './assets/bayan.jpg')
         const sitesData = {
             bayan: {
                 category: "DIMENSI PARAHYANGAN & ADAT • LOMBOK UTARA",
@@ -640,21 +661,95 @@
                 desc1: "Didirikan pada abad ke-16 di Desa Bayan, Lombok Utara, Masjid Kuno Bayan Beleq merupakan masjid tertua yang menjadi saksi awal syiar Islam di Pulau Lombok. Bangunannya mempertahankan struktur tradisional berupa dinding anyaman bambu, tiang kayu tanpa paku, dan atap tumpang berbahan ijuk.",
                 desc2: "Karena memiliki aturan adat yang ketat, pengunjung umum tidak diperkenankan memasuki area inti masjid kecuali pada waktu ritual adat tertentu. Virtual Field Trip ini menjembatani akses literasi budaya tanpa mengurangi kesakralan ruang ibadah.",
                 moderasi: "Penghormatan terhadap batas kesakralan ruang ibadah serta akulturasi ajaran spiritual dengan kearifan lokal adat Bayan.",
-                panorama: "./assets/bayan.jpg",
+                panorama: "./assets/bayan1_gerbang.jpg",
+                yaw: -90,
+                pitch: 0,
                 narration: "Selamat datang di Masjid Kuno Bayan Beleq, masjid tertua di Pulau Lombok yang berdiri sejak abad ke-16. Melalui teknologi WebVR ini, Anda dapat mengamati arsitektur sakral bambu dan atap ijuk secara dekat tanpa melanggar aturan adat setempat.",
                 hotspots: [
                     {
-                        pitch: 5, yaw: 110, type: "Parahyangan", label: "1",
+                        pitch: 5, yaw: -90, type: "Parahyangan", label: "1",
                         title: "Kesakralan Ruang Inti & Hukum Adat",
-                        desc: "Area dalam Masjid Kuno Bayan Beleq hanya dibuka pada hari-hari besar adat tertentu oleh para pemangku adat (Kiai). Simulasi 360° menjaga kesakralan fisik sekaligus memenuhi tujuan edukasi.",
+                        desc: "Area dalam Masjid Kuno Bayan Beleq hanya dibuka pada hari-hari besar adat tertentu oleh para pemangku adat (Kiai).",
                         moderasi: "Menghormati aturan lokal dan menjaga kesucian tempat ibadah."
                     },
+                    { pitch: -20, yaw: -90, type: "nav", label: "➔", sceneId: "bayan_2", text: "Jalan ke Titik 2" }
+                ]
+            },
+            bayan_2: {
+                title: "Masjid Kuno Bayan Beleq (Masuk gerbang)",
+                panorama: "./assets/bayan2_masuk.jpg",
+                narration: "Anda sekarang berada di Titik 2 kawasan Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan", text: "Kembali ke Titik 1" },
+                    { pitch: -5, yaw: 0, type: "nav", label: "➔", sceneId: "bayan_3", text: "Jalan ke Titik 3" }
+                ]
+            },
+            bayan_3: {
+                title: "Masjid Kuno Bayan Beleq (Jalanan 1)",
+                panorama: "./assets/bayan3_jalanan.jpg",
+                narration: "Anda sekarang berada di Titik 3 kawasan Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan_2", text: "Kembali ke Titik 2" },
+                    { pitch: -5, yaw: 0, type: "nav", label: "➔", sceneId: "bayan_4", text: "Jalan ke Titik 4" }
+                ]
+            },
+            bayan_4: {
+                title: "Masjid Kuno Bayan Beleq (Jalanan 2)",
+                panorama: "./assets/bayan4_jalanan.jpg",
+                narration: "Anda sekarang berada di Titik 4 kawasan Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan_3", text: "Kembali ke Titik 3" },
+                    { pitch: -5, yaw: 0, type: "nav", label: "➔", sceneId: "bayan_5", text: "Jalan ke Titik 5" }
+                ]
+            },
+            bayan_5: {
+                title: "Masjid Kuno Bayan Beleq (Tangga 1)",
+                panorama: "./assets/bayan5_tangga.jpg",
+                narration: "Anda sekarang berada di Titik 5 kawasan Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan_4", text: "Kembali ke Titik 4" },
+                    { pitch: -5, yaw: 0, type: "nav", label: "➔", sceneId: "bayan_6", text: "Jalan ke Titik 6" }
+                ]
+            },
+            bayan_6: {
+                title: "Masjid Kuno Bayan Beleq (Tangga 2)",
+                panorama: "./assets/bayan6_tangga.jpg",
+                narration: "Anda sekarang berada di Titik 6 kawasan Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan_5", text: "Kembali ke Titik 5" },
+                    { pitch: -5, yaw: 0, type: "nav", label: "➔", sceneId: "bayan_7", text: "Jalan ke Titik 7" }
+                ]
+            },
+            bayan_7: {
+                title: "Masjid Kuno Bayan Beleq (Area Utama)",
+                panorama: "./assets/bayan7_depan.jpg",
+                narration: "Anda sekarang berada di Titik 7 kawasan Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan_6", text: "Kembali ke Titik 6" },
+                    { pitch: -5, yaw: 0, type: "nav", label: "➔", sceneId: "bayan_8", text: "Jalan ke Titik 8" },
                     {
-                        pitch: -8, yaw: 210, type: "Pawongan", label: "2",
+                        pitch: 2, yaw: 20, type: "Pawongan", label: "2",
                         title: "Arsitektur Bambu & Atap Tumpang",
                         desc: "Struktur bangunan menyatu dengan alam Lombok menggunakan bambu dan ijuk, mencerminkan harmoni antara nilai spiritualitas Islam dengan tradisi arsitektur masyarakat Sasak.",
                         moderasi: "Penerimaan terhadap budaya lokal yang tidak bertentangan dengan nilai agama."
                     }
+                ]
+            },
+            bayan_8: {
+                title: "Masjid Kuno Bayan Beleq (Area Samping)",
+                panorama: "./assets/bayan8_samping.jpg",
+                narration: "Anda sekarang berada di Titik 8 kawasan Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan_7", text: "Kembali ke Titik 7" },
+                    { pitch: -5, yaw: 0, type: "nav", label: "➔", sceneId: "bayan_9", text: "Jalan ke Titik 9" }
+                ]
+            },
+            bayan_9: {
+                title: "Masjid Kuno Bayan Beleq (Area Belakang)",
+                panorama: "./assets/bayan9_belakang.jpg",
+                narration: "Anda telah tiba di Titik 9, titik terakhir eksplorasi Masjid Kuno Bayan Beleq.",
+                hotspots: [
+                    { pitch: -5, yaw: 180, type: "nav", label: "⬅", sceneId: "bayan_8", text: "Kembali ke Titik 8" },
                 ]
             },
             islamic: {
@@ -801,8 +896,26 @@
         // MEMBUKA VIEWPORT 360° PENUH (TAHAP 3)
         function createCustomHotspot(hotSpotDiv, args) {
             hotSpotDiv.classList.add('custom-hotspot');
-            hotSpotDiv.innerHTML = `<span>${args.label}</span>`;
-            hotSpotDiv.onclick = () => { if (!isVRMode) openInfoModal(args); };
+            
+            if (args.type === 'nav') {
+                hotSpotDiv.classList.add('nav-hotspot');
+                hotSpotDiv.innerHTML = `
+                    <span title="${args.text || 'Jalan ke sini'}" class="flex items-center justify-center">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                    </span>
+                `;
+                hotSpotDiv.onclick = () => {
+                    if (!isVRMode) switchVRScene(args.sceneId);
+                };
+            } else {
+                // Hotspot Informasi Edukasi THK
+                hotSpotDiv.innerHTML = `<span>${args.label}</span>`;
+                hotSpotDiv.onclick = () => {
+                    if (!isVRMode) openInfoModal(args);
+                };
+            }
         }
 
         function buildScenes(withHotspots) {
@@ -813,6 +926,8 @@
                     panorama: data.panorama,
                     autoLoad: true,
                     hfov: 110,
+                    yaw: data.yaw || 0,
+                    pitch: data.pitch || 0,
                     hotSpots: withHotspots ? data.hotspots.map(hs => ({
                         pitch: hs.pitch, yaw: hs.yaw,
                         createTooltipFunc: createCustomHotspot,
