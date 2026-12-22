@@ -1105,7 +1105,35 @@
             if (isVRMode) toggleVRMode();
             document.getElementById('vr-overlay').style.display = 'none';
         }
+// Setting cache gambar yang diunduh, otomatis tanpa loading
+        const preloadedImages = new Set();
 
+        function preloadConnectedScenes(sceneId) {
+            const site = sitesData[sceneId];
+            if (!site || !site.hotspots) return;
+
+            site.hotspots.forEach(hs => {
+                if (hs.type === 'nav' && hs.sceneId && sitesData[hs.sceneId]) {
+                    const nextPanorama = sitesData[hs.sceneId].panorama;
+                    if (nextPanorama && !preloadedImages.has(nextPanorama)) {
+                        const img = new Image();
+                        img.src = nextPanorama; // Unduh data di latar belakang
+                        preloadedImages.add(nextPanorama);
+                    }
+                }
+            });
+        }
+
+        function switchVRScene(siteKey) {
+            if (selectedSiteKey === siteKey) return;
+            stopAudioGuide();
+            selectedSiteKey = siteKey;
+            viewerLeft.loadScene(siteKey);
+            viewerRight.loadScene(siteKey);
+            document.getElementById('vr-active-title').innerText = sitesData[siteKey].title;
+            updateVRTabUI(siteKey);
+            preloadConnectedScenes(siteKey); 
+        }
         function switchVRScene(siteKey) {
             if (selectedSiteKey === siteKey) return;
             stopAudioGuide();
