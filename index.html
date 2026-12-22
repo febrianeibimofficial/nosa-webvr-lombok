@@ -760,21 +760,163 @@
                 desc1: "Terletak di jantung Kota Mataram, Masjid Raya Hubbul Wathan Islamic Center NTB menjadi ikon wisata religi modern di Nusa Tenggara Barat dengan menara setinggi 99 meter yang melambangkan Asmaul Husna.",
                 desc2: "Penamaan 'Hubbul Wathan' yang bermakna Cinta Tanah Air menegaskan bahwa nilai spiritualitas keagamaan berjalan beriringan dengan semangat persatuan bangsa, diperkaya ornamen motif batik Sasambo (Sasak, Samawa, Mbojo).",
                 moderasi: "Komitmen kebangsaan serta persatuan dalam keberagaman etnis dan budaya lokal NTB.",
-                panorama: "./assets/islamic.jpg",
+                panorama: "./assets/islamic1_gerbang.jpg",
+                yaw: 90,
+                pitch: 0,
                 narration: "Anda berada di Masjid Hubbul Wathan Islamic Center NTB di Kota Mataram. Nama Hubbul Wathan berarti Cinta Tanah Air, menjadi simbol kuat perpaduan nilai spiritualitas dan komitmen kebangsaan di Nusa Tenggara Barat.",
                 hotspots: [
+                    { pitch: -5, yaw: 90, type: "nav", sceneId: "ic_2", text: "Masuk Gerbang (Titik 2)" },
                     {
-                        pitch: 12, yaw: 45, type: "Parahyangan", label: "1",
-                        title: "Filosofi Nama 'Hubbul Wathan'",
-                        desc: "Hubbul Wathan berarti Cinta Tanah Air. Penamaan ini menjadi pengingat bahwa ketaatan beragama tidak pernah bertentangan dengan kecintaan terhadap negara.",
-                        moderasi: "Komitmen kebangsaan sebagai pilar utama moderasi beragama."
-                    },
-                    {
-                        pitch: -4, yaw: -65, type: "Pawongan", label: "2",
-                        title: "Ornamen Batik Sasambo",
-                        desc: "Kubah utama dihiasi corak batik khas tiga suku besar di NTB (Sasak, Samawa, dan Mbojo), menjadikan masjid ini ruang inklusif yang merangkul identitas seluruh masyarakat daerah.",
-                        moderasi: "Harmoni sosial dan penghormatan terhadap keragaman budaya daerah."
+                        pitch: 12, yaw: 90, type: "Kebangsaan", label: "1",
+                        title: "Gerbang Utama Hubbul Wathan",
+                        desc: "Ornamen gerbang memadukan motif arsitektur tradisional Lombok dan filosofi cinta tanah air.",
+                        moderasi: "Menumbuhkan kesadaran bahwa nilai agama sejalan dengan kebangsaan."
                     }
+                ]
+            },
+            ic_2: {
+                title: "Islamic Center NTB (2. Masuk Gerbang)",
+                panorama: "./assets/islamic2_masuk.jpg",
+                yaw: 150, pitch: 0,
+                narration: "Anda sekarang berada di area dalam gerbang menuju Pintu Masuk Utama.",
+                hotspots: [
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "islamic", text: "Kembali ke Gerbang Utama (1)" },
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_3", text: "Ke Pintu Masuk Utama (3)" }
+                ]
+            },
+            ic_3: {
+                title: "Islamic Center NTB (3. Pintu Masuk Utama - Depan)",
+                panorama: "./assets/islamic3_utama.jpg",
+                yaw: -90, pitch: 0,
+                narration: "Anda berada di Pintu Masuk Utama. Pilih panah kiri untuk mengelilingi sisi selatan, atau panah kanan untuk sisi utara.",
+                hotspots: [
+                    { pitch: -18, yaw: 90, type: "nav", sceneId: "ic_2", text: "Kembali ke Masuk Gerbang (2)" },
+                    // Cabang Kiri (Selatan -> Titik 4)
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_4", text: "Belok Kiri: Sisi Selatan (4)" },
+                    // Cabang Kanan (Utara -> Titik 14)
+                    { pitch: -18, yaw: -30, type: "nav", sceneId: "ic_14", text: "Belok Kanan: Sisi Utara (14)" }
+                ]
+            },
+
+            // --- JALUR KIRI / SELATAN (4 -> 5 -> 6 -> 7 -> 8) ---
+            ic_4: {
+                title: "Islamic Center NTB (4. Samping Depan - Selatan)",
+                panorama: "./assets/islamic4_ds.jpg",
+                yaw: -50, pitch: 0,
+                narration: "Anda berada di sudut depan sisi selatan.",
+                hotspots: [
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_3", text: "Kembali ke Pintu Masuk Utama (3)" },
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_5", text: "Lanjut ke Samping 1 Selatan (5)" }
+                ]
+            },
+            ic_5: {
+                title: "Islamic Center NTB (5. Samping 1 - Selatan)",
+                panorama: "./assets/islamic5_ss.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda menyusuri sisi selatan titik pertama.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_4", text: "Kembali ke Samping Depan (4)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_6", text: "Lanjut ke Tengah Samping Selatan (6)" }
+                ]
+            },
+            ic_6: {
+                title: "Islamic Center NTB (6. Tengah Samping - Selatan)",
+                panorama: "./assets/islamic6_tengahss.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda berada di bagian tengah sisi selatan masjid.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_5", text: "Kembali ke Samping 1 Selatan (5)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_7", text: "Lanjut ke Samping 2 Selatan (7)" },
+                    {
+                        pitch: 15, yaw: 90, type: "Pawongan", label: "2",
+                        title: "Kubah Motif Batik Sasambo",
+                        desc: "Ornamen kubah utama memadukan motif kain tradisional suku Sasak, Samawa, dan Mbojo sebagai simbol persatuan masyarakat NTB.",
+                        moderasi: "Merayakan keberagaman budaya sebagai kekuatan persatuan."
+                    }
+                ]
+            },
+            ic_7: {
+                title: "Islamic Center NTB (7. Samping 2 - Selatan)",
+                panorama: "./assets/islamic7_ss.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda mendekati sudut belakang sisi selatan.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_6", text: "Kembali ke Tengah Samping Selatan (6)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_8", text: "Lanjut ke Samping 1 Belakang (8)" }
+                ]
+            },
+            ic_8: {
+                title: "Islamic Center NTB (8. Samping 1 - Belakang)",
+                panorama: "./assets/islamic8_sb.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda berada di area samping belakang menuju tengah belakang.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_7", text: "Kembali ke Samping 2 Selatan (7)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_9", text: "Menuju Tengah Belakang (9)" }
+                ]
+            },
+
+            // --- TITIK TEMU BELAKANG (9) ---
+            ic_9: {
+                title: "Islamic Center NTB (9. View Tengah - Belakang)",
+                panorama: "./assets/islamic9_tengahb.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda tiba di bagian tengah belakang masjid yang menghubungkan jalur selatan dan utara.",
+                hotspots: [
+                    { pitch: -18, yaw: -60, type: "nav", sceneId: "ic_8", text: "Ke Jalur Selatan / Belakang 1 (8)" },
+                    { pitch: -18, yaw: 60, type: "nav", sceneId: "ic_10", text: "Ke Jalur Utara / Belakang 2 (10)" }
+                ]
+            },
+
+            // --- JALUR KANAN / UTARA (10 -> 11 -> 12 -> 13 -> 14) ---
+            ic_10: {
+                title: "Islamic Center NTB (10. Samping 2 - Belakang)",
+                panorama: "./assets/islamic10_sb.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda berada di sisi samping belakang menuju jalur utara.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_9", text: "Kembali ke Tengah Belakang (9)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_11", text: "Lanjut ke Samping 2 Utara (11)" }
+                ]
+            },
+            ic_11: {
+                title: "Islamic Center NTB (11. Samping 2 - Utara)",
+                panorama: "./assets/islamic11_su.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda berada di sisi utara bagian belakang.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_10", text: "Kembali ke Samping 2 Belakang (10)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_12", text: "Lanjut ke Tengah Samping Utara (12)" }
+                ]
+            },
+            ic_12: {
+                title: "Islamic Center NTB (12. Tengah Samping - Utara)",
+                panorama: "./assets/islamic12_tengahsu.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda berada di bagian tengah sisi utara masjid.",
+                hotspots: [
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_11", text: "Kembali ke Samping 2 Utara (11)" },
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_13", text: "Lanjut ke Samping 1 Utara (13)" }
+                ]
+            },
+            ic_13: {
+                title: "Islamic Center NTB (13. Samping 1 - Utara)",
+                panorama: "./assets/islamic13_su.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda menyusuri sisi utara menuju bagian depan.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_12", text: "Kembali ke Tengah Samping Utara (12)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_14", text: "Lanjut ke Samping Depan Utara (14)" }
+                ]
+            },
+            ic_14: {
+                title: "Islamic Center NTB (14. Samping Depan - Utara)",
+                panorama: "./assets/islamic14_su.jpg",
+                yaw: 0, pitch: 0,
+                narration: "Anda kembali di sudut depan sisi utara. Klik panah untuk menuju Pintu Masuk Utama.",
+                hotspots: [
+                    { pitch: -18, yaw: 180, type: "nav", sceneId: "ic_13", text: "Kembali ke Samping 1 Utara (13)" },
+                    { pitch: -18, yaw: 0, type: "nav", sceneId: "ic_3", text: "Kembali ke Pintu Masuk Utama (3)" }
                 ]
             },
             lingsar: {
